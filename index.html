@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fusionix 2K26 · gradient edition</title>
+  <!-- Font & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      color: #fff;
+      background: #0a0f0f;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* GRADIENT BACKGROUND ANIMATION */
+    .heist-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    /* Multi-color gradient overlay - animated */
+    .gradient-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 50%, rgba(255, 0, 128, 0.15) 0%, rgba(0, 0, 0, 0.95) 70%);
+      z-index: 1;
+      animation: gradientShift 15s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background: radial-gradient(circle at 30% 50%, rgba(255, 0, 128, 0.15) 0%, rgba(0, 0, 0, 0.95) 70%); }
+      25% { background: radial-gradient(circle at 70% 30%, rgba(0, 255, 255, 0.15) 0%, rgba(0, 0, 0, 0.95) 70%); }
+      50% { background: radial-gradient(circle at 50% 80%, rgba(255, 255, 0, 0.15) 0%, rgba(0, 0, 0, 0.95) 70%); }
+      75% { background: radial-gradient(circle at 20% 60%, rgba(128, 0, 255, 0.15) 0%, rgba(0, 0, 0, 0.95) 70%); }
+      100% { background: radial-gradient(circle at 30% 50%, rgba(255, 0, 128, 0.15) 0%, rgba(0, 0, 0, 0.95) 70%); }
+    }
+
+    /* Floating money bills with gradient colors */
+    .money-bill {
+      position: absolute;
+      font-size: 3rem;
+      animation: floatBill 15s linear infinite;
+      z-index: 2;
+      transform: rotate(0deg);
+      filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.3));
+    }
+
+    .money-bill:nth-child(odd) {
+      color: rgba(255, 100, 200, 0.15);
+    }
+    .money-bill:nth-child(even) {
+      color: rgba(100, 255, 200, 0.15);
+    }
+    .money-bill:nth-child(3n) {
+      color: rgba(255, 200, 100, 0.15);
+    }
+    .money-bill:nth-child(4n) {
+      color: rgba(200, 100, 255, 0.15);
+    }
+
+    @keyframes floatBill {
+      0% {
+        transform: translateY(100vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.3;
+      }
+      90% {
+        opacity: 0.3;
+      }
+      100% {
+        transform: translateY(-20vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Gradient masks floating */
+    .gradient-mask {
+      position: absolute;
+      font-size: 5rem;
+      animation: floatMask 20s linear infinite;
+      z-index: 2;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+    }
+
+    .gradient-mask:nth-child(odd) {
+      color: rgba(255, 150, 150, 0.12);
+    }
+    .gradient-mask:nth-child(even) {
+      color: rgba(150, 255, 150, 0.12);
+    }
+    .gradient-mask:nth-child(3n) {
+      color: rgba(150, 150, 255, 0.12);
+    }
+
+    @keyframes floatMask {
+      0% {
+        transform: translateX(-10vw) translateY(100vh) rotate(-15deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.2;
+      }
+      90% {
+        opacity: 0.2;
+      }
+      100% {
+        transform: translateX(110vw) translateY(-20vh) rotate(15deg);
+        opacity: 0;
+      }
+    }
+
+    /* Gradient glasses */
+    .glasses-icon {
+      position: absolute;
+      font-size: 4rem;
+      animation: floatGlasses 25s linear infinite;
+      z-index: 2;
+    }
+
+    .glasses-icon:nth-child(odd) {
+      color: rgba(255, 200, 0, 0.08);
+    }
+    .glasses-icon:nth-child(even) {
+      color: rgba(0, 255, 200, 0.08);
+    }
+
+    @keyframes floatGlasses {
+      0% {
+        transform: translateX(100vw) translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.15;
+      }
+      80% {
+        opacity: 0.15;
+      }
+      100% {
+        transform: translateX(-20vw) translateY(-50vh) rotate(180deg);
+        opacity: 0;
+      }
+    }
+
+    /* The Professor's quote */
+    .quote-bg {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #ffe66d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 1.2rem;
+      font-style: italic;
+      z-index: 2;
+      font-weight: 300;
+      white-space: nowrap;
+      animation: pulseQuote 4s ease-in-out infinite;
+      opacity: 0.3;
+    }
+
+    @keyframes pulseQuote {
+      0%, 100% { opacity: 0.15; }
+      50% { opacity: 0.3; }
+    }
+
+    /* Gradient particles */
+    .particle {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      animation: particleFloat 8s linear infinite;
+      z-index: 2;
+    }
+
+    .particle:nth-child(1) { background: rgba(255, 100, 100, 0.4); }
+    .particle:nth-child(2) { background: rgba(100, 255, 100, 0.4); }
+    .particle:nth-child(3) { background: rgba(100, 100, 255, 0.4); }
+    .particle:nth-child(4) { background: rgba(255, 255, 100, 0.4); }
+    .particle:nth-child(5) { background: rgba(255, 100, 255, 0.4); }
+
+    @keyframes particleFloat {
+      0% {
+        transform: translateY(100vh) scale(1);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.5;
+      }
+      80% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(-10vh) scale(2);
+        opacity: 0;
+      }
+    }
+
+    /* Gradient stripes */
+    .stripe {
+      position: absolute;
+      width: 200%;
+      height: 60px;
+      background: linear-gradient(90deg, transparent, rgba(255, 100, 100, 0.1), rgba(100, 255, 100, 0.1), rgba(100, 100, 255, 0.1), transparent);
+      transform: rotate(-35deg);
+      animation: stripeMove 12s linear infinite;
+      z-index: 2;
+    }
+
+    @keyframes stripeMove {
+      0% { left: -100%; top: 0; }
+      100% { left: 100%; top: 100%; }
+    }
+
+    /* NAV - with gradient accent */
+    nav {
+      position: fixed;
+      width: 100%;
+      padding: 16px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 1000;
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      font-size: 2rem;
+      background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 8px rgba(255,255,255,0.3));
+    }
+
+    nav h1 {
+      background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 1.8rem;
+    }
+
+    .college-tag {
+      font-size: 0.9rem;
+      font-weight: 300;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 5px 12px;
+      border-radius: 40px;
+      border-left: 2px solid #4ecdc4;
+      color: #f0f0f0;
+      margin-left: 15px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      position: relative;
+      padding-bottom: 6px;
+    }
+
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0%;
+      height: 2.5px;
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #ffe66d);
+      transition: 0.3s ease;
+      border-radius: 5px;
+    }
+
+    nav ul li a:hover {
+      background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* HERO - with gradient vibe */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 5%;
+      position: relative;
+      z-index: 5;
+    }
+
+    .hero h2 {
+      font-size: clamp(2.2rem, 8vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      text-shadow: 0 5px 15px rgba(0,0,0,0.6);
+    }
+
+    .hero span {
+      background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d, #a8e6cf);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero span::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 30%;
+      bottom: 5px;
+      background: linear-gradient(90deg, rgba(255,107,107,0.2), rgba(78,205,196,0.2), rgba(255,230,109,0.2));
+      z-index: -1;
+      border-radius: 30px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 20px 0 30px;
+      color: #ddd;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 14px 38px;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d);
+      background-size: 200% 200%;
+      animation: gradientMove 3s ease infinite;
+      color: #000;
+      box-shadow: 0 10px 20px -8px rgba(255,255,255,0.3);
+    }
+
+    .btn-primary:hover {
+      background-size: 200% 200%;
+      animation: gradientMove 1.5s ease infinite;
+      transform: scale(1.05) translateY(-4px);
+      box-shadow: 0 20px 30px -10px rgba(255,255,255,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid;
+      border-image: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d) 1;
+      color: #fff;
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-outline:hover {
+      background: linear-gradient(135deg, rgba(255,107,107,0.1), rgba(78,205,196,0.1), rgba(255,230,109,0.1));
+      transform: translateY(-4px);
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* sections */
+    section {
+      padding: 90px 8%;
+      position: relative;
+      z-index: 5;
+    }
+
+    .main-card {
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50px;
+      padding: 50px 40px;
+      box-shadow: 0 40px 50px -20px rgba(0,0,0,0.8);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .main-card::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d, #a8e6cf);
+      border-radius: 52px;
+      z-index: -1;
+      animation: borderGradient 3s ease infinite;
+      background-size: 300% 300%;
+      opacity: 0.3;
+    }
+
+    @keyframes borderGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .main-card h2 {
+      text-align: center;
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d, #a8e6cf);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 40px;
+      letter-spacing: 2px;
+      animation: textGradient 3s ease infinite;
+      background-size: 300% 300%;
+    }
+
+    @keyframes textGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .sub-section {
+      margin-bottom: 70px;
+    }
+
+    .sub-section h3 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 35px;
+      position: relative;
+      display: inline-block;
+      padding-left: 20px;
+      border-left: 7px solid #4ecdc4;
+      background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 5px #00000040;
+    }
+
+    /* flip cards */
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .flip-card {
+      background: transparent;
+      width: 250px;
+      height: 200px;
+      perspective: 1200px;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+      border-radius: 30px;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.6);
+    }
+
+    .flip-card:hover .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .flip-front {
+      background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+      background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+      color: #4ecdc4;
+      font-weight: 700;
+      font-size: 1.3rem;
+      box-shadow: inset 0 -3px 0 #4ecdc4;
+    }
+
+    .flip-back {
+      background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d);
+      background-size: 200% 200%;
+      animation: gradientMove 3s ease infinite;
+      color: #000;
+      transform: rotateY(180deg);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.5;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,0.4);
+    }
+
+    .flip-back p {
+      margin-top: 5px;
+      font-size: 0.9rem;
+      background: rgba(0,0,0,0.2);
+      padding: 5px 12px;
+      border-radius: 40px;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    /* contact cards with gradient */
+    .contact-container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin: 50px 0 30px;
+    }
+
+    .contact-card {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 28px 22px;
+      width: 280px;
+      border-radius: 40px;
+      transition: 0.25s all;
+      box-shadow: 0 15px 30px -15px #000;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d);
+      border-radius: 42px;
+      z-index: -1;
+      animation: borderGradient 3s ease infinite;
+      background-size: 300% 300%;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .contact-card:hover::before {
+      opacity: 0.5;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 0 25px rgba(255,255,255,0.2), 0 20px 30px -12px black;
+    }
+
+    .contact-card h3 {
+      background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+      border-bottom: 2px dashed rgba(78,205,196,0.5);
+      padding-bottom: 10px;
+    }
+
+    .contact-card p {
+      color: #eee;
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-card i {
+      background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      width: 25px;
+      font-size: 1.2rem;
+    }
+
+    .location-block {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 30px;
+      border-radius: 60px;
+      max-width: 750px;
+      margin: 40px auto 0;
+      border: 1px solid rgba(255,255,255,0.1);
+      font-size: 1.1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .location-block::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d);
+      border-radius: 62px;
+      z-index: -1;
+      animation: borderGradient 3s ease infinite;
+      background-size: 300% 300%;
+      opacity: 0.2;
+    }
+
+    .location-block i {
+      background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-right: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 10px;
+      background: #000;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      color: #aaa;
+      position: relative;
+      z-index: 5;
+    }
+
+    /* responsive */
+    @media (max-width: 1000px) {
+      nav ul { gap: 1.5rem; }
+      .college-tag { display: none; }
+    }
+
+    @media (max-width: 800px) {
+      nav { padding: 15px 5%; }
+      nav ul { gap: 1rem; }
+      .hero h2 { font-size: 3rem; }
+      .btn-group { flex-direction: column; align-items: center; width: 100%; }
+      .btn { width: 80%; justify-content: center; }
+    }
+
+    @media (max-width: 600px) {
+      nav .logo-wrap h1 { font-size: 1.4rem; }
+      nav ul { display: none; }
+      .hero h2 { font-size: 2.5rem; }
+      .main-card { padding: 30px 15px; }
+      .main-card h2 { font-size: 2.5rem; }
+      .sub-section h3 { font-size: 1.8rem; }
+      .flip-card { width: 90%; max-width: 280px; }
+    }
+
+    @media (max-width: 380px) {
+      .btn { width: 100%; }
+      .contact-card { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- GRADIENT BACKGROUND ANIMATION -->
+  <div class="heist-bg">
+    <!-- Multi-color gradient overlay -->
+    <div class="gradient-overlay"></div>
+    
+    <!-- Floating money bills with gradient colors -->
+    <div class="money-bill" style="left: 10%; animation-duration: 18s; animation-delay: 0s;">💰</div>
+    <div class="money-bill" style="left: 30%; animation-duration: 22s; animation-delay: 3s;">💶</div>
+    <div class="money-bill" style="left: 50%; animation-duration: 15s; animation-delay: 1s;">💵</div>
+    <div class="money-bill" style="left: 70%; animation-duration: 25s; animation-delay: 7s;">💷</div>
+    <div class="money-bill" style="left: 85%; animation-duration: 20s; animation-delay: 4s;">💴</div>
+    <div class="money-bill" style="left: 20%; animation-duration: 19s; animation-delay: 9s;">💰</div>
+    <div class="money-bill" style="left: 40%; animation-duration: 24s; animation-delay: 2s;">💶</div>
+    <div class="money-bill" style="left: 60%; animation-duration: 16s; animation-delay: 6s;">💵</div>
+    <div class="money-bill" style="left: 80%; animation-duration: 21s; animation-delay: 8s;">💷</div>
+    
+    <!-- Gradient masks floating -->
+    <div class="gradient-mask" style="top: 20%; left: 15%; animation-duration: 30s; animation-delay: 0s;">🎭</div>
+    <div class="gradient-mask" style="top: 60%; right: 10%; animation-duration: 35s; animation-delay: 5s;">🎭</div>
+    <div class="gradient-mask" style="top: 80%; left: 40%; animation-duration: 28s; animation-delay: 10s;">🎭</div>
+    <div class="gradient-mask" style="top: 30%; right: 30%; animation-duration: 32s; animation-delay: 2s;">🎭</div>
+    
+    <!-- Gradient glasses -->
+    <div class="glasses-icon" style="top: 40%; left: 5%; animation-duration: 40s;">👓</div>
+    <div class="glasses-icon" style="top: 70%; right: 20%; animation-duration: 45s; animation-delay: 8s;">👓</div>
+    
+    <!-- Gradient particles -->
+    <div class="particle" style="left: 15%; animation-duration: 6s;"></div>
+    <div class="particle" style="left: 35%; animation-duration: 9s; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 55%; animation-duration: 7s; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 75%; animation-duration: 8s; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 95%; animation-duration: 10s; animation-delay: 3s;"></div>
+    
+    <!-- Gradient stripes -->
+    <div class="stripe" style="top: 20%; animation-delay: 0s;"></div>
+    <div class="stripe" style="top: 50%; animation-delay: 4s;"></div>
+    <div class="stripe" style="top: 80%; animation-delay: 8s;"></div>
+    
+    <!-- The Professor's quote -->
+    <div class="quote-bg">"THE PLAN IS PERFECT" - EL PROFESOR</div>
+  </div>
+
+  <nav>
+    <div class="logo-wrap">
+      <i class="fas fa-mask logo-icon"></i>
+      <h1>Fusionix</h1>
+    </div>
+    <span class="college-tag"><i class="fas fa-graduation-cap"></i> StarLion CET</span>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="home">
+    <h2>welcome to <span>Fusionix 2K26</span></h2>
+    <p>where innovation meets celebration — join the greatest heist of knowledge, creativity, and fun at our annual symposium.</p>
+    <div class="btn-group">
+      <a href="#events" class="btn btn-primary"><i class="fas fa-calendar-alt"></i> Explore events</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfEyBoNCZRIFmBKE7dnk70aPtccyE1-FcpdNpE7l3r8WK9YZw/viewform?usp=header" target="_blank" class="btn btn-outline"><i class="fas fa-pen"></i> Register now</a>
+    </div>
+  </section>
+
+  <section id="events">
+    <div class="main-card">
+      <h2><i class="fas fa-mask" style="margin-right: 15px;"></i> THE GRADIENT HEIST <i class="fas fa-mask" style="margin-left: 15px;"></i></h2>
+
+      <!-- TECH EVENTS -->
+      <div class="sub-section">
+        <h3><i class="fas fa-microchip"></i> TECH HEIST</h3>
+        <div class="card-container">
+          <div class="flip-card"><div class="flip-inner"><div class="flip-front">📄 Paper Presentation</div><div class="flip-back"><i class="fas fa-clock"></i> 5–8 mins/slot <p>present your research</p></div></div></div>
+          <div class="flip-card"><div class="flip-inner"><div class="flip-front">💻 Web Designing</div><div class="flip-back">live theme · 90 min <p>UI/UX challenge</p></div></div></div>
+          <div class="flip-card"><div class="flip-inner"><div class="flip-front">🐞 Debugging</div><div class="flip-back">fix the code · win prizes <p>C, Python, Java</p></div></div></div>
+          <div class="flip-card"><div class="flip-inner"><div class="flip-front">⚡ Hackathon</div><div class="flip-back">6 hrs · real-world problem <p>team of 4</p></div></div></div>
+          <div class="flip-card"><div class="flip-inner"><div class="flip-front">🤖 AI battle</div><div class="flip-back">prompt & ML basics <p>new</p></div></div></div>
+        </div>
+      </div>
+
+      <!-- NON-TECH EVENTS -->
+      <div class="sub-section">
+        <h3><i class="fas fa-gamepad"></i> NON-TECH HEIST</h3>
+        <div class="card-container">
+          <div class="flip-card"><div class="flip-inner"><div class="flip-front">🎮 Guess the game</div><div class="flip-back">retro & modern levels <p>audio/video clues</p></div></div></div>
+          <div class="flip-card"><div class="flip-inner"><div class="flip-front">🎤 Anthakshi</div><div class="flip-back">musical battle <p>5–8 mins per team</p></div></div></div>
+          <div class="flip-card"><div class="flip-inner"><div class="flip-front">🎬 Decrypting Cine</div><div class="flip-back">movie buffs assemble <p>pictogram & dialogue</p></div></div></div>
+          <div class="flip-card"><div class="flip-inner"><div class="flip-front">✨ Gareena galaxy</div><div class="flip-back">treasure hunt + AR <p>clues across campus</p></div></div></div>
+          <div class="flip-card"><div class="flip-inner"><div class="flip-front">📸 Reel it</div><div class="flip-back">30sec reel contest <p>theme: fusion</p></div></div></div>
+        </div>
+      </div>
+      <p style="text-align:center; margin-top: 30px; opacity:0.8;">⭐ on-spot registrations available for all heists</p>
+    </div>
+  </section>
+
+  <section id="contact" style="text-align: center;">
+    <h2 style="font-size: 2.8rem; margin-bottom: 20px; background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"><i class="fas fa-address-card"></i> Contact the Gradient Crew</h2>
+    <div class="contact-container">
+      <!-- coordinator cards with icons -->
+      <div class="contact-card">
+        <h3>📌 The Professor</h3>
+        <p><i class="fas fa-user-tie"></i> Mr. Sathish Kumar</p><p><i class="fas fa-phone-alt"></i> 98948 68912</p>
+        <p><i class="fas fa-user-tie"></i> Mr. Umar</p><p><i class="fas fa-phone-alt"></i> 94434 95732</p>
+        <p><i class="fas fa-user-tie"></i> Mr. Subash</p><p><i class="fas fa-phone-alt"></i> 98949 88146</p>
+      </div>
+      <div class="contact-card">
+        <h3>🎯 Berlin's Team</h3>
+        <p><i class="fas fa-user"></i> Mr. Bhuvii</p><p><i class="fas fa-phone-alt"></i> 93454 41364</p>
+        <p><i class="fas fa-user"></i> Mr. Aakash</p><p><i class="fas fa-phone-alt"></i> 98949 88146</p>
+        <p><i class="fas fa-user"></i> Miss. Krishna Veni</p><p><i class="fas fa-phone-alt"></i> 93456 70945</p>
+        <p><i class="fas fa-user"></i> Miss. Snega</p><p><i class="fas fa-phone-alt"></i> 86106 15902</p>
+      </div>
+      <div class="contact-card">
+        <h3>🚌 Denver's Transport</h3>
+        <p><i class="fas fa-bus"></i> Mr. Mani</p><p>Kumbakoman <i class="fas fa-phone-alt"></i> 87547 59878</p>
+        <p><i class="fas fa-bus"></i> Mr. Hari Pranav</p><p>Thanjavur <i class="fas fa-phone-alt"></i> 82700 74279</p>
+        <p><i class="fas fa-bus"></i> Mr. Sanjai</p><p>Kumbakoman <i class="fas fa-phone-alt"></i> 93443 15864</p>
+      </div>
+    </div>
+
+    <div class="location-block">
+      <i class="fas fa-map-pin fa-2x" style="margin-bottom: 10px;"></i>
+      <p><i class="fas fa-university"></i> <strong>Starlion College of Engineering And Technology</strong><br> (Manangorai, Thanjavur - 614206) — <span style="background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">THE GRADIENT VAULT</span></p>
+      <p><i class="fas fa-envelope"></i> auratrix2k26@gmail.com  |  <i class="fas fa-globe"></i> www.fusionix-gradient-heist.com</p>
+      <p style="margin-top: 15px; background: rgba(255,255,255,0.05); border-radius: 50px; padding: 8px;"><i class="fas fa-clock"></i> 10:00 AM – 5:00 PM | 27–28 March 2026 — <span style="background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">THE GRADIENT HEIST BEGINS</span></p>
+    </div>
+  </section>
+
+  <footer>
+    <i class="fas fa-mask" style="background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i> © 2026 Auratrix · Fusionix 2K26 · "BELLA CIAO" <i class="fas fa-heart" style="background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #ffe66d); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i> for the gradient heisters
+  </footer>
+</body>
+</html>
